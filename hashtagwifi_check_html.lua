@@ -52,116 +52,174 @@ local function fdur(s)
   return string.format("%d h %02d min", h, m - h * 60)
 end
 
+
 local SEV = {
-  Problem = { color = "#d83a3a", soft = "#fdeeee", label = "Problem" },
-  Watch   = { color = "#e59a0b", soft = "#fff6e0", label = "Watch" },
-  OK      = { color = "#1b9e6b", soft = "#e9f7f0", label = "OK" },
+  Problem = {
+    color = "#c52b2b",
+    soft = "#fdf0f0",
+    border = "#f1c4c4",
+    dark_bg = "rgba(216,58,58,.18)",
+    dark_fg = "#ff9e9e",
+    label = "Problem",
+    icon = '<svg class="sev-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 1.5L14.8 13.5H1.2L8 1.5zm0 4a.85.85 0 00-.85.85v3.1a.85.85 0 001.7 0v-3.1A.85.85 0 008 5.5zm0 5.5a1 1 0 100 2 1 1 0 000-2z"/></svg>',
+  },
+  Watch = {
+    color = "#9e6200",
+    soft = "#fff7e6",
+    border = "#f0d49a",
+    dark_bg = "rgba(229,154,11,.2)",
+    dark_fg = "#ffd166",
+    label = "Watch",
+    icon = '<svg class="sev-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 1.5L14.5 8 8 14.5 1.5 8 8 1.5zm0 3.2a.85.85 0 00-.85.85v2.8a.85.85 0 001.7 0v-2.8A.85.85 0 008 4.7zm0 5.1a.95.95 0 100 1.9.95.95 0 000-1.9z"/></svg>',
+  },
+  OK = {
+    color = "#137a52",
+    soft = "#eaf8f2",
+    border = "#b7e4d0",
+    dark_bg = "rgba(27,158,107,.22)",
+    dark_fg = "#6fe3b5",
+    label = "OK",
+    icon = '<svg class="sev-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zm3.05 4.95l-3.6 3.9a.75.75 0 01-1.1.02L4.95 8.95a.75.75 0 111.08-1.04l.86.88 3.06-3.32a.75.75 0 111.1 1.02z"/></svg>',
+  },
 }
 local function sev(s) return SEV[s] or SEV.OK end
 
 local LOGO_WHITE_URI = "data:image/png;base64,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"
 local LOGO_DARK_URI = "data:image/png;base64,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"
-local HEADER_BRAND = '<a class="brand-link" href="https://hashtagwifi.com" target="_blank" rel="noopener"><img class="logo" src="' .. LOGO_WHITE_URI .. '" alt="#WiFi" width="40" height="40"><span class="wordmark"><span class="hash">#</span>WiFi</span></a><a class="site-link" href="https://hashtagwifi.com" target="_blank" rel="noopener">HashtagWiFi</a>'
-local FOOTER_BRAND = '<a class="fbrand-link" href="https://hashtagwifi.com" target="_blank" rel="noopener"><img class="flogo" src="' .. LOGO_DARK_URI .. '" alt="#WiFi" width="24" height="24"><span class="wordmark"><span class="hash">#</span>WiFi</span></a>'
+local HEADER_BRAND = '<a class="brand-link" href="https://hashtagwifi.com" target="_blank" rel="noopener"><img class="logo" src="' .. LOGO_WHITE_URI .. '" alt="#WiFi" width="38" height="38"><span class="wordmark" translate="no"><span class="hash">#</span>WiFi</span></a><a class="site-link" href="https://hashtagwifi.com" target="_blank" rel="noopener" translate="no">hashtagwifi.com</a>'
+local FOOTER_BRAND = '<a class="fbrand-link" href="https://hashtagwifi.com" target="_blank" rel="noopener"><img class="flogo" src="' .. LOGO_DARK_URI .. '" alt="#WiFi" width="24" height="24"><span class="wordmark" translate="no"><span class="hash">#</span>WiFi</span></a>'
 
 local CSS = [[
 *{box-sizing:border-box}
-body{margin:0;background:#f8f8f8;color:#444444;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px 40px}
-header{background:#272727;color:#ffffff;padding:22px 0 48px;border-top:4px solid #51c0d6;border-bottom:1px solid #1b1b1b}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(81,192,214,.2)}
+body{margin:0;background:#f8f8f8;color:#3d4145;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a,button{touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:2px solid #51c0d6;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:100;background:#51c0d6;color:#1b1e21;font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:10px 16px;border-radius:6px;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:12px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px 44px}
+header{background:#272727;color:#ffffff;padding:20px 0 24px;border-top:4px solid #51c0d6;border-bottom:1px solid #1b1b1b}
 header .wrap{padding-bottom:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.1)}
 .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#ffffff}
-.brand-link .logo{width:40px;height:40px;display:block;object-fit:contain}
-.brand .wordmark{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#ffffff}
+.brand-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#ffffff;min-height:40px}
+.brand-link .logo{width:38px;height:38px;display:block;object-fit:contain}
+.brand .wordmark{font-size:21px;font-weight:800;letter-spacing:-.02em;color:#ffffff}
 .wordmark .hash{color:#51c0d6;margin-right:1px}
-.site-link{font-size:13px;font-weight:600;color:#cccccc;text-decoration:none;border-left:1px solid #444444;padding-left:12px}
+.site-link{font-size:13px;font-weight:600;color:#cfd4d9;text-decoration:none;border-left:1px solid #4a4d50;padding-left:12px}
 .site-link:hover{color:#51c0d6}
-.brand .tool{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#51c0d6;background:rgba(81,192,214,.14);border:1px solid rgba(81,192,214,.38);border-radius:999px;padding:3px 11px}
-h1{margin:24px 0 4px;font-size:30px;font-weight:700;letter-spacing:-.02em;color:#ffffff}
-.kicker{margin-top:24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#51c0d6;font-weight:700}
-.kicker+h1{margin-top:6px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:#cccccc;font-size:13px;margin-top:6px}
+.brand .tool{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8be0f0;background:rgba(81,192,214,.14);border:1px solid rgba(81,192,214,.35);border-radius:999px;padding:3px 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:6px;padding:9px 14px;min-height:38px;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;border:1px solid transparent;line-height:1.2;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.btn-primary{background:#51c0d6;color:#1b1e21;font-weight:700}
+.btn-primary:hover{background:#66cde0}
+.btn-secondary{background:transparent;color:#f0f2f4;border-color:#585c60}
+.btn-secondary:hover{background:#383b3e;border-color:#80858a}
+.header-main{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px}
+.header-title{min-width:0;flex:1 1 360px}
+h1{margin:0;font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.02em;color:#ffffff;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:#cfd4d9;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
 .meta b{color:#ffffff;font-weight:600}
-h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#333333;margin:34px 0 12px;font-weight:700}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-26px}
-.sevcard{background:#ffffff;border-radius:12px;padding:16px 20px;box-shadow:0 2px 10px rgba(39,39,39,.06);border:1px solid #e9e9e9;border-top:4px solid;display:flex;align-items:baseline;gap:12px}
-.sevcard .n{font-size:38px;font-weight:700;line-height:1}
-.sevcard .l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-.finding{background:#ffffff;border:1px solid #e9e9e9;border-radius:10px;border-left:5px solid;padding:13px 18px;margin-bottom:10px;box-shadow:0 1px 4px rgba(39,39,39,.04)}
+.status-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.12);line-height:1.2}
+.status-pill .cnt{font-size:16px;font-weight:800}
+.sev-ico{display:inline-block;width:13px;height:13px;flex-shrink:0}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#272727;margin:30px 0 12px;font-weight:800;scroll-margin-top:20px}
+/* Unified findings list (no coloured left stripes on rounded cards) */
+.findings-list{background:#ffffff;border:1px solid #e3e6e9;border-radius:10px;overflow:hidden}
+.finding-row{padding:16px 20px;border-bottom:1px solid #eceff2;transition:background-color .15s ease}
+.finding-row:last-child{border-bottom:0}
+.finding-row:hover{background:#fafcfd}
 .fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px}
-.sec{font-size:11px;color:#767676;text-transform:uppercase;letter-spacing:.08em;margin-left:auto}
-.ft{font-weight:700;font-size:15px;color:#333333}
-.fx{color:#444444;margin-top:3px}
-.chip{display:inline-flex;align-items:center;margin-top:9px;max-width:100%;background:#f8f8f8;border:1px solid #e9e9e9;border-radius:8px;overflow:hidden}
-.chip code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#333333;padding:5px 10px;overflow-wrap:anywhere}
-.chip button{border:0;border-left:1px solid #e9e9e9;background:#272727;color:#ffffff;font:600 11px -apple-system,Segoe UI,Arial,sans-serif;padding:0 11px;align-self:stretch;cursor:pointer}
-.chip button:hover{background:#1f8ea3;color:#ffffff}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.tile{background:#ffffff;border:1px solid #e9e9e9;border-radius:10px;padding:14px 16px}
-.tile .v{font-size:26px;font-weight:700;color:#1f8ea3;line-height:1.1}
-.tile .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#767676;margin-top:4px;font-weight:700}
-.tile .s{font-size:12px;color:#767676;margin-top:2px}
-.panel{background:#ffffff;border:1px solid #e9e9e9;border-radius:12px;padding:18px 20px;margin-bottom:16px}
-.panel h3{margin:0 0 4px;font-size:16px;font-weight:700;color:#333333}
-.panel .sub{color:#767676;font-size:12.5px;margin-bottom:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid transparent;line-height:1.2}
+.sec{font-size:11px;color:#62686e;text-transform:uppercase;letter-spacing:.07em;margin-left:auto;font-weight:600}
+.ft{font-weight:700;font-size:15px;color:#222222;line-height:1.35}
+.fx{color:#44484d;margin-top:5px;max-width:74ch;line-height:1.55}
+.chip{display:inline-flex;align-items:stretch;margin-top:10px;max-width:100%;background:#f4f6f8;border:1px solid #dde2e7;border-radius:6px;overflow:hidden}
+.chip code{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#222222;padding:6px 10px;overflow-wrap:anywhere}
+.chip button{border:0;border-left:1px solid #dde2e7;background:#272727;color:#ffffff;font:600 12px -apple-system,Segoe UI,Arial,sans-serif;padding:0 13px;min-height:32px;cursor:pointer;transition:background-color .15s ease}
+.chip button:hover{background:#167588}
+/* Structured capture summary strip (no generic 6-card hero grid) */
+.summary-panel{background:#ffffff;border:1px solid #e3e6e9;border-radius:10px;overflow:hidden}
+.summary-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding:0}
+.summary-item{padding:14px 16px;border-right:1px solid #eceff2;min-width:0}
+.summary-item:last-child{border-right:0}
+.summary-item dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#62686e;font-weight:700;margin:0 0 4px}
+.summary-item dd{margin:0;font-size:22px;font-weight:700;color:#167588;line-height:1.15;font-variant-numeric:tabular-nums}
+.summary-item .sub-val{display:block;font-size:12px;font-weight:500;color:#62686e;margin-top:3px;line-height:1.35}
+.summary-ssids{padding:10px 16px;border-top:1px solid #eceff2;background:#fafbfc;font-size:12.5px;color:#555a60;overflow-wrap:anywhere}
+.summary-ssids strong{color:#272727;font-weight:700}
+.panel{background:#ffffff;border:1px solid #e3e6e9;border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.panel h3{margin:0 0 4px;font-size:16px;font-weight:700;color:#222222}
+.panel .sub{color:#62686e;font-size:12.5px;margin-bottom:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .two .panel{margin-bottom:0}
-svg{display:block;width:100%;height:auto}
-svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.panel svg{display:block;width:100%;height:auto}
+.panel svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#767676;padding:7px 10px;border-bottom:2px solid #e9e9e9;font-weight:700;white-space:nowrap}
-td{padding:8px 10px;border-bottom:1px solid #efefef;vertical-align:middle;color:#444444}
+th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#62686e;padding:8px 10px;border-bottom:2px solid #e3e6e9;font-weight:700;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #eff1f3;vertical-align:middle;color:#3d4145}
 tr:last-child td{border-bottom:0}
 th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
 td.mono,.mono{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
 .pill{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.none{color:#767676;font-style:italic;padding:6px 0}
-.legend{display:flex;gap:16px;font-size:12px;color:#767676;margin-top:8px}
+.none{color:#62686e;font-style:italic;padding:14px 18px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#62686e;margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-footer{margin-top:34px;padding-top:20px;border-top:1px solid #e9e9e9;color:#767676;font-size:12.5px}
-footer a,footer b{color:#1f8ea3;font-weight:600;text-decoration:none}
+footer{margin-top:34px;padding-top:20px;border-top:1px solid #e3e6e9;color:#62686e;font-size:12.5px}
+footer a,footer b{color:#167588;font-weight:600;text-decoration:none}
 footer a:hover{text-decoration:underline;color:#272727}
-.fbrand{display:flex;align-items:center;gap:8px;color:#333333;font-weight:700;font-size:14px;margin-bottom:8px}
-.fbrand-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#333333}
+.fbrand{display:flex;align-items:center;gap:8px;color:#222222;font-weight:700;font-size:14px;margin-bottom:8px}
+.fbrand-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#222222}
 .fbrand .flogo{width:24px;height:24px;display:block;object-fit:contain}
-.fbrand .wordmark{font-size:16px;font-weight:800;color:#333333}
-.fbrand .wordmark .hash{color:#1f8ea3}
-.sm{font-size:12px;color:#767676;margin-top:8px}
-@media(max-width:820px){.tiles{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
-/* header actions */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:8px 15px;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;border:1px solid transparent;line-height:1.3}
-.btn-primary{background:#51c0d6;color:#272727;font-weight:700}
-.btn-primary:hover{background:#3bb2ca}
-.btn-secondary{background:transparent;color:#f0f0f0;border-color:#555555}
-.btn-secondary:hover{background:#3a3a3a;border-color:#767676}
-.btn:focus-visible{outline:2px solid #51c0d6;outline-offset:2px}
+.fbrand .wordmark{font-size:16px;font-weight:800;color:#222222}
+.fbrand .wordmark .hash{color:#167588}
+@media(max-width:860px){
+  .summary-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .summary-item{border-bottom:1px solid #eceff2}
+  .summary-item:nth-child(3n){border-right:0}
+  .two{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .wrap{padding:0 14px 36px}
+  header{padding:14px 0 18px}
+  .topbar{padding-bottom:12px}
+  .actions{width:100%}
+  .actions .btn{flex:1 1 auto;min-height:44px}
+  .summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary-item:nth-child(3n){border-right:1px solid #eceff2}
+  .summary-item:nth-child(2n){border-right:0}
+  .finding-row{padding:14px 14px}
+  .sec{margin-left:0}
+  .chip{display:flex;width:100%}
+  .chip code{flex:1 1 auto}
+  .chip button{min-height:44px;padding:0 14px}
+  .panel{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
 @page{size:A4;margin:14mm 14mm 18mm;
-  @bottom-left{content:"HashtagWiFi Check, a free tool by Dan Jones  |  hashtagwifi.com";font:9pt -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#767676}
-  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:9pt -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#767676}}
+  @bottom-left{content:"HashtagWiFi Check, a free tool by Dan Jones  |  hashtagwifi.com";font:9pt -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#62686e}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:9pt -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#62686e}}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#ffffff}
   .wrap{max-width:none;padding:0}
-  .actions,.chip button{display:none!important}
-  header{padding:12px 16px 16px;border-bottom:1px solid #e9e9e9}
+  .skip-link,.actions,.chip button{display:none!important}
+  header{padding:12px 16px 14px;border-bottom:1px solid #e3e6e9}
   .brand .wordmark{font-size:18px}
-  h1{font-size:22px;margin-top:12px}
-  .kicker{margin-top:12px}
-  .cards{grid-template-columns:repeat(3,1fr)!important;gap:10px;margin-top:14px}
-  .sevcard{padding:10px 14px;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
-  .sevcard .n{font-size:28px}
+  h1{font-size:20px}
   h2{margin:18px 0 8px;break-after:avoid;page-break-after:avoid}
-  h2+*,h2+.tiles{break-before:avoid;page-break-before:avoid}
-  .finding,.panel,.tile,.sevcard,.chip{break-inside:avoid;page-break-inside:avoid}
+  h2+*{break-before:avoid;page-break-before:avoid}
+  .finding-row,.panel,.summary-panel,.chip{break-inside:avoid;page-break-inside:avoid}
   .panel{padding:12px 14px;margin-bottom:10px}
   .two{grid-template-columns:1fr 1fr!important;gap:10px}
-  .tiles{grid-template-columns:repeat(6,1fr)!important;gap:8px}
-  .tile{padding:9px 10px}
-  .tile .v{font-size:20px}
+  .summary-strip{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .summary-item{padding:9px 10px;border-bottom:0!important}
+  .summary-item dd{font-size:18px}
   table{page-break-inside:auto}
   tr{break-inside:avoid;page-break-inside:avoid}
   thead{display:table-header-group}
@@ -172,7 +230,7 @@ footer a:hover{text-decoration:underline;color:#272727}
 
 local JS = [[function htwDownload(b){var d='<!DOCTYPE html>'+document.documentElement.outerHTML;var u=URL.createObjectURL(new Blob([d],{type:'text/html;charset=utf-8'}));var a=document.createElement('a');a.href=u;a.download=(b.getAttribute('data-name')||'HashtagWiFi Check')+'.html';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},2000)}
 function htwDownloadJSON(b){var e=document.getElementById('htw-json');if(!e){return}var u=URL.createObjectURL(new Blob([e.textContent],{type:'application/json'}));var a=document.createElement('a');a.href=u;a.download=(b.getAttribute('data-name')||'HashtagWiFi Check')+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},2000)}
-function htwCopy(b){var t=b.getAttribute('data-f'),d=b.textContent;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent=d},1200)}
+function htwCopy(b){var t=b.getAttribute('data-f'),d=b.textContent,live=document.getElementById('htw-live');function ok(){b.textContent='Copied';if(live){live.textContent='Copied Wireshark display filter to clipboard.'}setTimeout(function(){b.textContent=d;if(live){live.textContent=''}},1400)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
 function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}}]]
 
@@ -180,8 +238,8 @@ local function nodata(msg) return '<div class="none">' .. esc(msg or "No data") 
 
 local function chip(filter)
   if type(filter) ~= "string" or filter == "" then return "" end
-  return '<div class="chip"><code>' .. esc(filter) .. '</code><button type="button" data-f="' .. esc(filter) ..
-         '" onclick="htwCopy(this)">Copy</button></div>'
+  return '<div class="chip"><code translate="no">' .. esc(filter) .. '</code><button type="button" data-f="' .. esc(filter) ..
+         '" aria-label="Copy Wireshark display filter" onclick="htwCopy(this)">Copy</button></div>'
 end
 
 local function trunc(s, n)
@@ -223,7 +281,7 @@ end
 
 local function table_html(heads, rows)
   -- heads = { {"Name", right?}, ...}; rows = list of arrays of already-escaped cell html
-  local o = { "<table><thead><tr>" }
+  local o = { '<div class="table-wrap"><table><thead><tr>' }
   for _, h in ipairs(heads) do o[#o + 1] = '<th' .. (h[2] and ' class="r"' or '') .. '>' .. esc(h[1]) .. '</th>' end
   o[#o + 1] = "</tr></thead><tbody>"
   for _, r in ipairs(rows) do
@@ -236,7 +294,7 @@ local function table_html(heads, rows)
     end
     o[#o + 1] = "</tr>"
   end
-  o[#o + 1] = "</tbody></table>"
+  o[#o + 1] = "</tbody></table></div>"
   return table.concat(o)
 end
 
@@ -258,6 +316,7 @@ local function doc_title(capname)
   return "HashtagWiFi Check - report"
 end
 
+
 local function render(report)
   report = tbl(report)
   local sm = tbl(report.summary)
@@ -267,16 +326,17 @@ local function render(report)
   local capname = report.capture_name or report.capture or report.filename or sm.capture_name or sm.file
   if type(capname) == "string" then capname = capname:match("([^/\\]+)$") or capname end
 
-  add('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">')
+  add('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#272727">')
   add('<title>' .. esc(doc_title(capname)) .. '</title><style>' .. CSS .. '</style></head><body>')
+  add('<a class="skip-link" href="#report-main">Skip to report</a>')
+  add('<div id="htw-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>')
 
-  -- header
+  -- header (no eyebrow kicker, integrated severity status strip)
   add('<header><div class="wrap"><div class="topbar"><div class="brand">' .. HEADER_BRAND .. '<span class="tool">Wi-Fi Check</span></div>' ..
       '<div class="actions"><button type="button" class="btn btn-primary" onclick="window.print()">Export PDF</button>' ..
       '<button type="button" class="btn btn-secondary" onclick="htwDownload(this)" data-name="' .. esc(doc_title(capname)) .. '">Download HTML</button>' ..
       (report.json_text and '<button type="button" class="btn btn-secondary" onclick="htwDownloadJSON(this)" data-name="' .. esc(doc_title(capname)) .. '">Download JSON</button>' or '') .. '</div></div>')
-  add('<div class="kicker">Wi-Fi capture health report</div>')
-  add('<h1>' .. esc(capname or "Wi-Fi capture health report") .. '</h1><div class="meta">')
+  add('<div class="header-main"><div class="header-title"><h1>' .. esc(capname or "Wi-Fi capture health report") .. '</h1><div class="meta">')
   if sm.merged_capture then
     add('<span>Duration <b>' .. esc(sm.duration_text or "n/a (merged capture)") .. '</b></span>')
   else
@@ -287,59 +347,62 @@ local function render(report)
   if num(sm.management) then add('<span>Management <b>' .. esc(fint(sm.management)) .. '</b></span>') end
   if num(sm.control) then add('<span>Control <b>' .. esc(fint(sm.control)) .. '</b></span>') end
   if report.version then add('<span>Plugin v<b>' .. esc(report.version) .. '</b></span>') end
-  add('</div></div></header><div class="wrap">')
+  add('</div></div>')
 
-  if report.no_wlan then
-    add('<div class="panel" style="margin-top:30px"><h3>No Wi-Fi frames found</h3><div class="sub">This capture has no 802.11 frames, so there is nothing to analyse. Capture in monitor mode on the channel you care about and try again.</div></div>')
-  else
-    -- severity cards
+  if not report.no_wlan then
     local counts = tbl(report.counts)
-    add('<div class="cards">')
+    add('<div class="status-strip" aria-label="Finding counts">')
     for _, k in ipairs({ { "Problem", "problem" }, { "Watch", "watch" }, { "OK", "ok" } }) do
       local s = sev(k[1])
-      add(string.format('<div class="sevcard" style="border-top-color:%s"><span class="n" style="color:%s">%s</span><span class="l" style="color:%s">%s</span></div>',
-        s.color, s.color, esc(fint(counts[k[2]] or 0)), s.color, k[1]))
+      add(string.format('<span class="status-pill" style="background:%s;color:%s">%s<span class="cnt">%s</span><span>%s</span></span>',
+        s.dark_bg, s.dark_fg, s.icon, esc(fint(counts[k[2]] or 0)), k[1]))
     end
     add('</div>')
+  end
+  add('</div></div></header><div class="wrap"><main id="report-main">')
 
-    -- findings
-    add('<h2>Findings</h2>')
+  if report.no_wlan then
+    add('<div class="panel" style="margin-top:24px"><h3>No Wi-Fi frames found</h3><div class="sub">This capture has no 802.11 frames, so there is nothing to analyse. Capture in monitor mode on the channel you care about and try again.</div></div>')
+  else
+    -- findings (unified list with hairline dividers + shape/text badges, zero coloured left stripes)
+    add('<h2>Findings</h2><div class="findings-list">')
     local fl = tbl(report.findings)
     if #fl == 0 then add(nodata("Nothing seen")) end
     for _, f in ipairs(fl) do
       if type(f) == "table" then
         local s = sev(f.severity)
-        add(string.format('<div class="finding" style="border-left-color:%s"><div class="fh"><span class="badge" style="background:%s;color:%s">%s</span><span class="ft">%s</span><span class="sec">%s</span></div>',
-          s.color, s.soft, s.color, esc(s.label), esc(f.title or "Finding"), esc(f.section or "")))
+        add(string.format('<div class="finding-row"><div class="fh"><span class="badge" style="background:%s;color:%s;border-color:%s">%s%s</span><span class="ft">%s</span><span class="sec">%s</span></div>',
+          s.soft, s.color, s.border, s.icon, esc(s.label), esc(f.title or "Finding"), esc(f.section or "")))
         if f.text then add('<div class="fx">' .. esc(f.text) .. '</div>') end
         add(chip(f.filter) .. '</div>')
       end
     end
+    add('</div>')
 
-    -- tiles
-    add('<h2>Summary</h2><div class="tiles">')
-    local function tile(v, k, s)
-      add('<div class="tile"><div class="v">' .. esc(v) .. '</div><div class="k">' .. esc(k) .. '</div>' .. (s and ('<div class="s">' .. esc(s) .. '</div>') or '') .. '</div>')
+    -- structured capture summary strip
+    add('<h2>Capture summary</h2><div class="summary-panel"><dl class="summary-strip">')
+    local function metric(v, k, sub)
+      add('<div class="summary-item"><dt>' .. esc(k) .. '</dt><dd>' .. esc(v) .. (sub and ('<span class="sub-val">' .. esc(sub) .. '</span>') or '') .. '</dd></div>')
     end
     local chs, bands, ssids = tbl(sm.channels), tbl(sm.bands), tbl(sm.ssids)
     local chl, bl = {}, {}
     for i, c in ipairs(chs) do if i <= 4 and type(c) == "table" then chl[#chl + 1] = tostring(c.channel) end end
     for _, b in ipairs(bands) do if type(b) == "table" then bl[#bl + 1] = tostring(b.band):gsub(" GHz", "") end end
-    tile(fint(sm.bssids), "BSSIDs")
-    tile(fint(sm.clients), "Clients")
-    tile(tostring(#ssids), "SSIDs")
-    tile(tostring(#chs), "Channels", #chl > 0 and (table.concat(chl, ", ") .. (#chs > 4 and " …" or "")) or nil)
-    tile(tostring(#bands), "Bands", #bl > 0 and (table.concat(bl, " + ") .. " GHz") or nil)
+    metric(fint(sm.bssids), "BSSIDs")
+    metric(fint(sm.clients), "Clients")
+    metric(tostring(#ssids), "SSIDs")
+    metric(tostring(#chs), "Channels", #chl > 0 and (table.concat(chl, ", ") .. (#chs > 4 and " …" or "")) or nil)
+    metric(tostring(#bands), "Bands", #bl > 0 and (table.concat(bl, " + ") .. " GHz") or nil)
     local ov = tbl(tbl(report.retries).overall)
-    tile(fpct(ov.pct), "Retry rate", num(ov.retries) and (fint(ov.retries) .. " of " .. fint(ov.frames)) or nil)
-    add('</div>')
+    metric(fpct(ov.pct), "Retry rate", num(ov.retries) and (fint(ov.retries) .. " of " .. fint(ov.frames)) or nil)
+    add('</dl>')
 
-    -- SSID list
     if #ssids > 0 then
       local l = {}
       for i, s in ipairs(ssids) do if i <= 12 then l[#l + 1] = esc(s) end end
-      add('<div class="sm">SSIDs: ' .. table.concat(l, " · ") .. (#ssids > 12 and (" · +" .. (#ssids - 12) .. " more") or "") .. '</div>')
+      add('<div class="summary-ssids"><strong>SSIDs:</strong> ' .. table.concat(l, " · ") .. (#ssids > 12 and (" · +" .. (#ssids - 12) .. " more") or "") .. '</div>')
     end
+    add('</div>')
 
     -- airtime charts
     add('<h2>Airtime</h2>')
@@ -612,7 +675,7 @@ local function render(report)
     end
     add(section("Roaming and security capabilities", "Information only, per SSID, from beacons and probe responses.", cpb .. fchips("capabilities")))
   end
-  add('<footer><div class="fbrand">' .. FOOTER_BRAND .. '</div><div><b>HashtagWiFi Check, a free tool by Dan Jones</b> &middot; <a href="https://hashtagwifi.com">hashtagwifi.com</a> &middot; <a href="https://github.com/danjns-web/hashtagwifi-wireshark">GitHub</a></div>')
+  add('</main><footer><div class="fbrand">' .. FOOTER_BRAND .. '</div><div><b>HashtagWiFi Check, a free tool by Dan Jones</b> &middot; <a href="https://hashtagwifi.com">hashtagwifi.com</a> &middot; <a href="https://github.com/danjns-web/hashtagwifi-wireshark">GitHub</a></div>')
   add('<div style="margin-top:6px">Limits: this is a quick screening of one capture, not a full site survey. Results depend on where and when the capture was taken, ' ..
       'and a single monitor-mode adapter can miss frames on other channels. Treat findings as pointers and check the frames behind them.</div></footer>')
   if type(report.json_text) == "string" then
@@ -629,3 +692,4 @@ function htw_render_html(report)
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>HashtagWiFi Check</title></head><body style="font-family:sans-serif;padding:30px"><h1>HashtagWiFi Check</h1><p>The visual report could not be built: ' ..
     esc(res) .. '</p></body></html>'
 end
+
