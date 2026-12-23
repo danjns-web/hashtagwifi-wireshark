@@ -1,0 +1,16 @@
+# Captures and generated reports never belong in the repository
+*.pcap
+*.pcapng
+*.cap
+*.ntar
+*.gz
+*.zip
+report.html
+report.json
+report.txt
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~

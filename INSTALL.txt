@@ -1,0 +1,28 @@
+HashtagWiFi Check v0.3: install
+================================
+
+A free, one-click health check for Wi-Fi captures in Wireshark, by Dan Jones (https://hashtagwifi.com).
+
+1. Copy both Lua files into your personal Lua plugins folder:
+
+   hashtagwifi_check.lua        the check itself
+   hashtagwifi_check_html.lua   builds the visual HTML report (keep it next to the first file)
+
+   macOS    ~/.local/lib/wireshark/plugins/
+   Linux    ~/.local/lib/wireshark/plugins/
+   Windows  %APPDATA%\Wireshark\plugins\
+
+   Create the folder if it does not exist. Use the plain "plugins" folder, not a
+   versioned subfolder such as plugins/4.4/.
+
+2. In Wireshark, choose Analyze > Reload Lua Plugins, or restart Wireshark.
+
+3. Open a monitor-mode 802.11 capture and choose Tools > HashtagWiFi Check.
+
+Command line:
+   tshark -r capture.pcap -q -X lua_script:hashtagwifi_check.lua
+   HTW_HTML_OUT=report.html tshark -r capture.pcap -q -X lua_script:hashtagwifi_check.lua
+   HTW_JSON_OUT=report.json tshark -r capture.pcap -q -X lua_script:hashtagwifi_check.lua
+
+Full instructions, features and limits: see README.md.
+Licence: GPL-2.0-or-later (GNU General Public License version 2 or later), see LICENSE.
