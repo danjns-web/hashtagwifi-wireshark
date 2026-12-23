@@ -59,89 +59,100 @@ local SEV = {
 }
 local function sev(s) return SEV[s] or SEV.OK end
 
-local WORDMARK = '<span class="wordmark"><span class="hash">#</span>HashtagWiFi</span>'
+local LOGO_WHITE_URI = "data:image/png;base64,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"
+local LOGO_DARK_URI = "data:image/png;base64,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"
+local HEADER_BRAND = '<a class="brand-link" href="https://hashtagwifi.com" target="_blank" rel="noopener"><img class="logo" src="' .. LOGO_WHITE_URI .. '" alt="#WiFi" width="40" height="40"><span class="wordmark"><span class="hash">#</span>WiFi</span></a><a class="site-link" href="https://hashtagwifi.com" target="_blank" rel="noopener">HashtagWiFi</a>'
+local FOOTER_BRAND = '<a class="fbrand-link" href="https://hashtagwifi.com" target="_blank" rel="noopener"><img class="flogo" src="' .. LOGO_DARK_URI .. '" alt="#WiFi" width="24" height="24"><span class="wordmark"><span class="hash">#</span>WiFi</span></a>'
 
 local CSS = [[
 *{box-sizing:border-box}
-body{margin:0;background:#f6f7f8;color:#1f2933;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#f8f8f8;color:#444444;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px 40px}
-header{background:#fff;color:#1f2933;padding:22px 0 46px;border-top:5px solid #0f766e;border-bottom:1px solid #e3e6e8}
+header{background:#272727;color:#ffffff;padding:22px 0 48px;border-top:4px solid #51c0d6;border-bottom:1px solid #1b1b1b}
 header .wrap{padding-bottom:0}
-.brand{display:flex;align-items:center;gap:14px}
-.brand .wordmark{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#1f2933}
-.wordmark .hash{color:#0f766e;margin-right:2px}
-.brand .tool{font-size:13px;font-weight:500;color:#0f766e;background:#e3f3f1;border-radius:999px;padding:3px 12px}
-h1{margin:26px 0 4px;font-size:30px;font-weight:600;letter-spacing:-.02em;color:#1f2933}
-.kicker{margin-top:26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#0f766e;font-weight:600}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#ffffff}
+.brand-link .logo{width:40px;height:40px;display:block;object-fit:contain}
+.brand .wordmark{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#ffffff}
+.wordmark .hash{color:#51c0d6;margin-right:1px}
+.site-link{font-size:13px;font-weight:600;color:#cccccc;text-decoration:none;border-left:1px solid #444444;padding-left:12px}
+.site-link:hover{color:#51c0d6}
+.brand .tool{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#51c0d6;background:rgba(81,192,214,.14);border:1px solid rgba(81,192,214,.38);border-radius:999px;padding:3px 11px}
+h1{margin:24px 0 4px;font-size:30px;font-weight:700;letter-spacing:-.02em;color:#ffffff}
+.kicker{margin-top:24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#51c0d6;font-weight:700}
 .kicker+h1{margin-top:6px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:#5c6770;font-size:13px;margin-top:6px}
-.meta b{color:#1f2933;font-weight:600}
-h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#3d4750;margin:34px 0 12px;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:#cccccc;font-size:13px;margin-top:6px}
+.meta b{color:#ffffff;font-weight:600}
+h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#333333;margin:34px 0 12px;font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-26px}
-.sevcard{background:#fff;border-radius:16px;padding:16px 20px;box-shadow:none;border:1px solid #e3e6e8;border-top:4px solid;display:flex;align-items:baseline;gap:12px}
+.sevcard{background:#ffffff;border-radius:12px;padding:16px 20px;box-shadow:0 2px 10px rgba(39,39,39,.06);border:1px solid #e9e9e9;border-top:4px solid;display:flex;align-items:baseline;gap:12px}
 .sevcard .n{font-size:38px;font-weight:700;line-height:1}
 .sevcard .l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-.finding{background:#fff;border:1px solid #e3e6e8;border-radius:12px;border-left:6px solid;padding:13px 18px;margin-bottom:10px;box-shadow:0 1px 4px rgba(16,40,80,.06)}
+.finding{background:#ffffff;border:1px solid #e9e9e9;border-radius:10px;border-left:5px solid;padding:13px 18px;margin-bottom:10px;box-shadow:0 1px 4px rgba(39,39,39,.04)}
 .fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px}
-.sec{font-size:11px;color:#7b8790;text-transform:uppercase;letter-spacing:.08em;margin-left:auto}
-.ft{font-weight:650;font-size:15px}
-.fx{color:#3d4750;margin-top:3px}
-.chip{display:inline-flex;align-items:center;margin-top:9px;max-width:100%;background:#f6f7f8;border:1px solid #d5d9dc;border-radius:8px;overflow:hidden}
-.chip code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1f2933;padding:5px 10px;overflow-wrap:anywhere}
-.chip button{border:0;border-left:1px solid #d5d9dc;background:#e3f3f1;color:#0f766e;font:500 11px -apple-system,Segoe UI,Arial,sans-serif;padding:0 11px;align-self:stretch;cursor:pointer}
-.chip button:hover{background:#0f766e;color:#fff}
+.sec{font-size:11px;color:#767676;text-transform:uppercase;letter-spacing:.08em;margin-left:auto}
+.ft{font-weight:700;font-size:15px;color:#333333}
+.fx{color:#444444;margin-top:3px}
+.chip{display:inline-flex;align-items:center;margin-top:9px;max-width:100%;background:#f8f8f8;border:1px solid #e9e9e9;border-radius:8px;overflow:hidden}
+.chip code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#333333;padding:5px 10px;overflow-wrap:anywhere}
+.chip button{border:0;border-left:1px solid #e9e9e9;background:#272727;color:#ffffff;font:600 11px -apple-system,Segoe UI,Arial,sans-serif;padding:0 11px;align-self:stretch;cursor:pointer}
+.chip button:hover{background:#1f8ea3;color:#ffffff}
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.tile{background:#fff;border:1px solid #e3e6e8;border-radius:12px;padding:14px 16px}
-.tile .v{font-size:26px;font-weight:600;color:#134e4a;line-height:1.1}
-.tile .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5c6770;margin-top:4px;font-weight:600}
-.tile .s{font-size:12px;color:#7b8790;margin-top:2px}
-.panel{background:#fff;border:1px solid #e3e6e8;border-radius:16px;padding:18px 20px;margin-bottom:16px}
-.panel h3{margin:0 0 4px;font-size:16px;font-weight:600;color:#1f2933}
-.panel .sub{color:#5c6770;font-size:12.5px;margin-bottom:10px}
+.tile{background:#ffffff;border:1px solid #e9e9e9;border-radius:10px;padding:14px 16px}
+.tile .v{font-size:26px;font-weight:700;color:#1f8ea3;line-height:1.1}
+.tile .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#767676;margin-top:4px;font-weight:700}
+.tile .s{font-size:12px;color:#767676;margin-top:2px}
+.panel{background:#ffffff;border:1px solid #e9e9e9;border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.panel h3{margin:0 0 4px;font-size:16px;font-weight:700;color:#333333}
+.panel .sub{color:#767676;font-size:12.5px;margin-bottom:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .two .panel{margin-bottom:0}
 svg{display:block;width:100%;height:auto}
 svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5c6770;padding:7px 10px;border-bottom:2px solid #e3e6e8;font-weight:700;white-space:nowrap}
-td{padding:8px 10px;border-bottom:1px solid #eef0f2;vertical-align:middle}
+th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#767676;padding:7px 10px;border-bottom:2px solid #e9e9e9;font-weight:700;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #efefef;vertical-align:middle;color:#444444}
 tr:last-child td{border-bottom:0}
 th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
 td.mono,.mono{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
 .pill{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.none{color:#7b8790;font-style:italic;padding:6px 0}
-.legend{display:flex;gap:16px;font-size:12px;color:#5c6770;margin-top:8px}
+.none{color:#767676;font-style:italic;padding:6px 0}
+.legend{display:flex;gap:16px;font-size:12px;color:#767676;margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-footer{margin-top:34px;padding-top:20px;border-top:1px solid #e3e6e8;color:#5c6770;font-size:12.5px}
-footer a,footer b{color:#0f766e;font-weight:500;text-decoration:none}
-.fbrand{display:flex;align-items:center;gap:8px;color:#1f2933;font-weight:600;font-size:14px;margin-bottom:8px}
-.fbrand .wordmark{font-size:16px}
-.sm{font-size:12px;color:#7b8790;margin-top:8px}
+footer{margin-top:34px;padding-top:20px;border-top:1px solid #e9e9e9;color:#767676;font-size:12.5px}
+footer a,footer b{color:#1f8ea3;font-weight:600;text-decoration:none}
+footer a:hover{text-decoration:underline;color:#272727}
+.fbrand{display:flex;align-items:center;gap:8px;color:#333333;font-weight:700;font-size:14px;margin-bottom:8px}
+.fbrand-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#333333}
+.fbrand .flogo{width:24px;height:24px;display:block;object-fit:contain}
+.fbrand .wordmark{font-size:16px;font-weight:800;color:#333333}
+.fbrand .wordmark .hash{color:#1f8ea3}
+.sm{font-size:12px;color:#767676;margin-top:8px}
 @media(max-width:820px){.tiles{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
 /* header actions */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.actions{display:flex;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:9px 16px;font:500 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;border:1px solid transparent;line-height:1.3}
-.btn-primary{background:#0f766e;color:#fff;box-shadow:0 1px 2px rgba(16,24,40,.08)}
-.btn-primary:hover{background:#115e59}
-.btn-secondary{background:#fff;color:#115e59;border-color:#bfe0dc}
-.btn-secondary:hover{background:#e3f3f1}
-.btn:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:8px 15px;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;border:1px solid transparent;line-height:1.3}
+.btn-primary{background:#51c0d6;color:#272727;font-weight:700}
+.btn-primary:hover{background:#3bb2ca}
+.btn-secondary{background:transparent;color:#f0f0f0;border-color:#555555}
+.btn-secondary:hover{background:#3a3a3a;border-color:#767676}
+.btn:focus-visible{outline:2px solid #51c0d6;outline-offset:2px}
 @page{size:A4;margin:14mm 14mm 18mm;
-  @bottom-left{content:"HashtagWiFi Check, a free tool by Dan Jones  |  hashtagwifi.com";font:9pt -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#5c6770}
-  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:9pt -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#5c6770}}
+  @bottom-left{content:"HashtagWiFi Check, a free tool by Dan Jones  |  hashtagwifi.com";font:9pt -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#767676}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:9pt -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#767676}}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  html,body{background:#fff}
+  html,body{background:#ffffff}
   .wrap{max-width:none;padding:0}
   .actions,.chip button{display:none!important}
-  header{padding:6px 0 14px;border-bottom:1px solid #e3e6e8}
+  header{padding:12px 16px 16px;border-bottom:1px solid #e9e9e9}
   .brand .wordmark{font-size:18px}
   h1{font-size:22px;margin-top:12px}
   .kicker{margin-top:12px}
   .cards{grid-template-columns:repeat(3,1fr)!important;gap:10px;margin-top:14px}
-  .sevcard{padding:10px 14px;break-inside:avoid;page-break-inside:avoid}
+  .sevcard{padding:10px 14px;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
   .sevcard .n{font-size:28px}
   h2{margin:18px 0 8px;break-after:avoid;page-break-after:avoid}
   h2+*,h2+.tiles{break-before:avoid;page-break-before:avoid}
@@ -195,11 +206,11 @@ local function barchart(rows, opts)
     local y = (i - 1) * rowh + 3
     local w = math.max(2, (r.value / maxv) * barmax)
     if w > barmax then w = barmax end
-    out[#out + 1] = string.format('<text x="0" y="%d" font-size="12" fill="#1c2b3f" font-family="ui-monospace,Menlo,Consolas,monospace">%s</text>',
-      y + 16, esc(trunc(r.label, 20)) .. (r.sub and r.sub ~= "" and ('</text><text x="148" y="' .. (y + 16) .. '" font-size="11" fill="#7a8ca3">' .. esc(trunc(r.sub, 18)) ) or ""))
-    out[#out + 1] = string.format('<rect x="%d" y="%d" width="%d" height="18" rx="4" fill="#eaf0f6"/>', labelw, y + 2, barmax)
-    out[#out + 1] = string.format('<rect x="%d" y="%d" width="%.1f" height="18" rx="4" fill="%s"/>', labelw, y + 2, w, r.color or "#19a9a4")
-    out[#out + 1] = string.format('<text x="%d" y="%d" font-size="12" font-weight="600" fill="#1c2b3f">%s</text>',
+    out[#out + 1] = string.format('<text x="0" y="%d" font-size="12" fill="#333333" font-family="ui-monospace,Menlo,Consolas,monospace">%s</text>',
+      y + 16, esc(trunc(r.label, 20)) .. (r.sub and r.sub ~= "" and ('</text><text x="148" y="' .. (y + 16) .. '" font-size="11" fill="#767676">' .. esc(trunc(r.sub, 18)) ) or ""))
+    out[#out + 1] = string.format('<rect x="%d" y="%d" width="%d" height="18" rx="4" fill="#efefef"/>', labelw, y + 2, barmax)
+    out[#out + 1] = string.format('<rect x="%d" y="%d" width="%.1f" height="18" rx="4" fill="%s"/>', labelw, y + 2, w, r.color or "#51c0d6")
+    out[#out + 1] = string.format('<text x="%d" y="%d" font-size="12" font-weight="600" fill="#333333">%s</text>',
       labelw + barmax + 10, y + 16, esc(r.text or ""))
   end
   out[#out + 1] = "</svg>"
@@ -260,7 +271,7 @@ local function render(report)
   add('<title>' .. esc(doc_title(capname)) .. '</title><style>' .. CSS .. '</style></head><body>')
 
   -- header
-  add('<header><div class="wrap"><div class="topbar"><div class="brand">' .. WORDMARK .. '<span class="tool">Wi-Fi Check</span></div>' ..
+  add('<header><div class="wrap"><div class="topbar"><div class="brand">' .. HEADER_BRAND .. '<span class="tool">Wi-Fi Check</span></div>' ..
       '<div class="actions"><button type="button" class="btn btn-primary" onclick="window.print()">Export PDF</button>' ..
       '<button type="button" class="btn btn-secondary" onclick="htwDownload(this)" data-name="' .. esc(doc_title(capname)) .. '">Download HTML</button>' ..
       (report.json_text and '<button type="button" class="btn btn-secondary" onclick="htwDownloadJSON(this)" data-name="' .. esc(doc_title(capname)) .. '">Download JSON</button>' or '') .. '</div></div>')
@@ -341,7 +352,7 @@ local function render(report)
         for i, r in ipairs(tbl(list)) do
           if i > 10 then break end
           if type(r) == "table" and num(r.ms) then
-            rs[#rs + 1] = { label = r.mac or "?", sub = r.ssid, value = r.ms, text = fpct(r.pct) .. " · " .. fint(r.ms) .. " ms", color = "#0f766e" }
+            rs[#rs + 1] = { label = r.mac or "?", sub = r.ssid, value = r.ms, text = fpct(r.pct) .. " · " .. fint(r.ms) .. " ms", color = "#1f8ea3" }
           end
         end
         return rs
@@ -601,7 +612,7 @@ local function render(report)
     end
     add(section("Roaming and security capabilities", "Information only, per SSID, from beacons and probe responses.", cpb .. fchips("capabilities")))
   end
-  add('<footer><div class="fbrand">' .. WORDMARK .. '</div><div><b>HashtagWiFi Check, a free tool by Dan Jones</b> &middot; <a href="https://hashtagwifi.com">hashtagwifi.com</a> &middot; <a href="https://github.com/danjns-web/hashtagwifi-wireshark">GitHub</a></div>')
+  add('<footer><div class="fbrand">' .. FOOTER_BRAND .. '</div><div><b>HashtagWiFi Check, a free tool by Dan Jones</b> &middot; <a href="https://hashtagwifi.com">hashtagwifi.com</a> &middot; <a href="https://github.com/danjns-web/hashtagwifi-wireshark">GitHub</a></div>')
   add('<div style="margin-top:6px">Limits: this is a quick screening of one capture, not a full site survey. Results depend on where and when the capture was taken, ' ..
       'and a single monitor-mode adapter can miss frames on other channels. Treat findings as pointers and check the frames behind them.</div></footer>')
   if type(report.json_text) == "string" then
