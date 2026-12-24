@@ -8,6 +8,14 @@ Load a monitor-mode 802.11 capture and choose **Tools > HashtagWiFi Check**. You
 
 The plugin is two Lua files. There is nothing to compile.
 
+![HashtagWiFi Check visual HTML report for office-floor-2.pcap, showing the #WiFi branding, Problem and Watch findings, copyable display filters, and the capture summary](docs/report-screenshot.png)
+
+The picture above is the visual HTML report from plugin v0.3, opened from a short office capture on channel 36. It lists the findings, the display filters, and the capture summary.
+
+## What is Lua?
+
+Lua is a lightweight scripting language built into Wireshark for plugins. You do not need to install Lua, Python, or any other extra software. Copy the two `.lua` files into Wireshark's plugins folder, reload Lua plugins, and **Tools > HashtagWiFi Check** is ready to use.
+
 ## Features
 
 - **At a glance.** A count of Problem, Watch and OK findings at the top, with the non-OK findings listed.
@@ -49,7 +57,7 @@ Retry rates are not judged for devices that sent fewer than 100 frames. The low 
 
 ## Install
 
-Download the release zip and unzip it, or copy the files from this repository. Put **both** Lua files in your **personal Lua plugins** folder:
+Download the release zip and unzip it, or copy the files from this repository. Put **both** Lua files in your **personal Lua plugins** folder. Lua is already part of Wireshark, so this is the whole install:
 
 | System | Personal Lua plugins folder |
 |---|---|
